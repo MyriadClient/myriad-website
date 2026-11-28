@@ -128,7 +128,7 @@ export default async function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="library" className="text-3xl sm:text-4xl">The Myriad Library</h2>
-            <p className="mt-3 text-dim">Addons built from their source and checked. Install them in game with Browse.</p>
+            <p className="mt-3 text-dim">Addons built from their source and checked. Install them in game from the Addons window.</p>
           </div>
           <Link href="/library/" className="text-sm font-semibold text-mint hover:underline">Browse the Library →</Link>
         </div>

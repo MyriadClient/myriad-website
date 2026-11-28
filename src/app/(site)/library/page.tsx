@@ -5,7 +5,7 @@ import { library } from "@/lib/library";
 
 export const metadata: Metadata = {
   title: "Myriad Library",
-  description: "Addons for Myriad, built from their source and checked. Install them in game with Browse.",
+  description: "Addons for Myriad, built from their source and checked. Install them in game from the Addons window.",
   alternates: { canonical: "/library/" },
 };
 
@@ -16,7 +16,7 @@ export default function LibraryPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-4xl sm:text-5xl">Myriad Library</h1>
-          <p className="mt-3 text-lg text-dim">Addons built from their source and checked. Install them in game with Browse.</p>
+          <p className="mt-3 text-lg text-dim">Addons built from their source and checked. Install them in game from the Addons window.</p>
         </div>
         <Link href="/docs/develop/library/" className="text-sm text-dim hover:text-ink">List your addon →</Link>
       </div>

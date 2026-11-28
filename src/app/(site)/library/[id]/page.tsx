@@ -83,9 +83,9 @@ export default async function AddonPage({ params }: PageProps<"/library/[id]">) 
       <section className="mt-10 max-w-3xl rounded-lg border border-line bg-raised p-5">
         <h2 className="font-display text-lg font-semibold">Install</h2>
         <p className="mt-2 leading-relaxed text-dim">
-          In game, open <strong className="font-medium text-ink">Addons</strong>, press{" "}
-          <strong className="font-medium text-ink">Browse</strong> and search for {a.name}.{" "}
-          {a.invite && <>It&rsquo;s invite-only: sign in with Minecraft there and enter the code its developer gave you. </>}
+          In game, open the <strong className="font-medium text-ink">Addons</strong> window and search for {a.name}: its
+          card has <strong className="font-medium text-ink">Install</strong>.{" "}
+          {a.invite && <>It&rsquo;s invite-only: on its card, sign in with Minecraft and enter the code its developer gave you. </>}
           <Link className="text-ink underline underline-offset-4 hover:text-mint" href="/docs/use/addons/#the-myriad-library">How it&rsquo;s checked</Link>
         </p>
       </section>
