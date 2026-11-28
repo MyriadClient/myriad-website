@@ -37,6 +37,18 @@ Your addon needs:
 5. **An id of its own**: not `myriad…`, `minecraft`, `java`, `fabric…`, `quilt…`, `forge` or `neoforge`, and not an
    id already listed.
 
+Before your first release, run the Library's own review on your jar:
+
+```bash
+./gradlew libraryCheck              # add -PinviteOnly for an invite-only addon
+```
+
+It fails if something would keep your addon from being listed (one key instead of two, a reserved id, or for an
+invite-only addon anything it can't use), and lists what the maintainer would look at, like the web addresses your
+addon names or code that opens network connections. That's not a failure: it's what a person reads before the first
+listing, and accepted once, the same thing in the same class isn't asked about again. Needs Myriad's Gradle plugin
+2.13.1 or later.
+
 ## Listing an open-source addon
 
 1. Install the **Myriad Library** GitHub App on the addon's repository (only that repository is needed). It reads the
@@ -153,9 +165,10 @@ and hands it only to an invited account, encrypted for that one player. The game
 Myriad signed, keeps only the encrypted copy (never a jar in the mods folder), and loads it from memory.
 
 1. Keep the source **and** the releases in one **private repository**, which `fabric.mod.json` names as its update
-   source: `"custom": { "myriad": { "updates": "you/my-addon" } }`. Install the Myriad Library App on it.
-2. Publish a release with the jar and its `.sig`, as for any closed-source addon. Ask the maintainer to list it as
-   invite-only.
+   source, and ask for invite-only there too:
+   `"custom": { "myriad": { "updates": "you/my-addon", "access": "invite" } }`. Install the Myriad Library App on it.
+2. Run `./gradlew libraryCheck` (it checks what an invite-only addon can't use, below), then publish a release with
+   the jar and its `.sig`, as for any closed-source addon. The maintainer sees your request with the release.
 3. Make invites with your developer key (the one you sign releases with), from your addon's folder:
 
 ```bash
