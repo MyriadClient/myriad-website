@@ -71,6 +71,21 @@ that from everyone else. You stay signed in for 30 days of use, and at most 90
 days, then sign in again. `.account` shows who you're signed in as, and `.account logout` (or Sign out at the foot of
 the Addons window) signs you out. What's kept is in the [privacy policy](/docs/privacy/).
 
+**Where an invite-only addon lives.** It isn't a jar in your mods folder. Myriad keeps it sealed for your account in
+`myriad/library/private/` and loads it from memory when the game starts, so it still shows up in Mod Menu and in crash
+reports like any mod. It opens with a **lease** from the Library that lasts a week and is renewed whenever the game
+runs online while you're signed in:
+
+- **With no network** it keeps loading for a week from the last time the game was online. After that it's left out
+  (the rest of the game starts as usual) until you start the game online again.
+- **If its developer takes your access away**, it stops loading at the next start online, or when the week runs out
+  if the game stays offline.
+- **If your computer's clock is set wrong**, it can be left out until the clock is right; starting the game online
+  once can also clear it.
+- **Signed out**, it doesn't load; sign in again and restart.
+
+When it isn't loaded, its card in the Addons window says why. **Remove** on its card deletes what Myriad keeps of it.
+
 ## Updates and signing
 
 **Signed updates.** An addon's **Details** show the key its updates are signed with, and its **Source** button where

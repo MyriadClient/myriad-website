@@ -89,7 +89,8 @@ about those repositories and their releases, and we keep:
   the inspection found, why it was or wasn't listed), and the maintainer's decisions;
 - what you show players: your addon's name, description, author, icon and source repository (for an invite-only addon,
   its changelog and repository only if you choose to show them);
-- for an invite-only addon, the jar of each release the maintainer signs, to hand to the players you invite;
+- for an invite-only addon, the jar of each release the maintainer signs, stored encrypted, to hand to the players
+  you invite;
 - the ids of GitHub's notifications, to ignore repeats.
 
 We don't receive your source code on our servers. The Myriad Library App's key is held only by our private builder,
@@ -124,6 +125,9 @@ and your Minecraft login go only to Mojang, never to us. We keep:
   you end it from another session;
 - the invite-only addons you've been invited to (from which invite, and when), and each time you download one (kept
   30 days, to stop codes being shared around);
+- for each invite-only release you download, the key your copy is encrypted with, so your game can keep opening it
+  (stored encrypted, and deleted when your access to that addon ends). Your game asks us for a new lease on it, good
+  for a week, each time it starts online; we don't keep the leases, or a record of when you asked;
 - for each invite, only its hash, how many uses it has left and when it expires: never the code itself.
 
 The developer of an addon you're invited to sees your Minecraft name and UUID, and when you were invited, so they can
