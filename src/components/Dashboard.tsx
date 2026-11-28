@@ -348,7 +348,7 @@ function ShownCode({ code, onDone }: { code: string; onDone: () => void }) {
     <div className="mt-4 rounded-lg border border-mint bg-raised p-4">
       <p className="text-sm text-dim">Your new code. It&rsquo;s shown only now: Myriad keeps only its hash.</p>
       <p className="mt-2 select-all font-mono text-lg text-ink">{code}</p>
-      <p className="mt-2 text-sm text-dim">The player enters it in Myriad&rsquo;s Addons window, under Add from link or code.</p>
+      <p className="mt-2 text-sm text-dim">The player enters it in Myriad&rsquo;s Addons window, under Manually Add.</p>
       <div className="mt-3 flex gap-4 text-sm">
         <button
           onClick={async () => {
