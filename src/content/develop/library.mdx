@@ -181,7 +181,18 @@ Myriad signed, keeps only the encrypted copy (never a jar in the mods folder), a
 ./gradlew libraryInvite -Paction=revoke-grant -Pplayer=<uuid>                 # that player loses access
 ./gradlew libraryInvite -Paction=restore-grant -Pplayer=<uuid>                # and gets it back
 ./gradlew libraryInvite -Paction=show -Pshow=changelog,repo                   # what everyone sees beyond the modules
+./gradlew libraryInvite -Paction=listed -Plisted=no                           # unlisted: found only with a code
+./gradlew libraryInvite -Paction=log                                          # what was done, and by whom
 ```
+
+**Or use the dashboard.** [myriadclient.dev/dashboard](/dashboard/) does the same from a web page: make and revoke codes,
+see and remove players, list or unlist your addon, and see everything done to it. Sign in with the GitHub account that
+owns the addon's repository, or an admin of its organisation; two-factor authentication must be on. Myriad asks GitHub
+only who you are and which organisations you admin, never for your repositories. Codes are made in your browser, so
+only their hash reaches Myriad, as with the Gradle task. Making a code needs a sign-in in the last hour, and every
+action, from the dashboard or your key, shows in the activity log (`-Paction=log`). If you'd rather manage your addon
+with your key alone, `./gradlew libraryInvite -Paction=dashboard -Pdashboard=off` turns the dashboard off for it, and
+only your key turns it back on.
 
 The code is made on your computer and never sent: Myriad keeps only its hash, so not even Myriad's server could tell
 anyone your code. Each request is signed with your key, names the API it's for, is good for five minutes and works
