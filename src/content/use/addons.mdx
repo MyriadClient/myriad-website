@@ -16,7 +16,7 @@ Myriad's.
 ## The Addons window
 
 Open **Addons** from the launcher. It's one list: **Installed** first, then what else the **Myriad Library** offers. The
-search at the top finds addons in both by name, author or module, and **Add from link** sits beside it. Each card shows
+search at the top finds addons in both by name, author or module, and **Add from link or code** sits beside it. Each card shows
 an addon's icon and what it is. Open it for **What's new**, in the same place on every card, then **Details**: who made
 it, its id, how long it took to start (to find the one slowing your game's start) and the key its updates are signed
 with. Its own settings follow, and its actions sit along the card's foot: its source, update, auto update, remove. What
@@ -67,7 +67,9 @@ at the foot of the Addons window or on the addon's card: the game proves which M
 login go only to Mojang. Then enter the code its developer gave you (`myr-…`) and press **Redeem and install**: the code
 is checked and the addon installed in one step. It updates through the Library like any other (if you're signed out
 when an update comes, its card offers **Sign in and update**), and you see its changelog even when its developer keeps
-that from everyone else. You stay signed in for 30 days of use, and at most 90
+that from everyone else. Some invite-only addons aren't listed at all: for those, put the code in **Add from link or
+code** at the top of the Addons window. It signs you in if you aren't, redeems the code and shows the addon to install,
+in one step. You stay signed in for 30 days of use, and at most 90
 days, then sign in again. `.account` shows who you're signed in as, and `.account logout` (or Sign out at the foot of
 the Addons window) signs you out. What's kept is in the [privacy policy](/docs/privacy/).
 
@@ -95,7 +97,7 @@ you a different jar: a release that isn't signed with that key is refused. Myria
 maintainer, offline, after checking the released jar is exactly what its source builds. An unsigned addon updates as
 before, and is only as safe as wherever it's released.
 
-**Adding an addon from a link**: **Add from link** at the top of the Addons window (or `.update add <link>` in chat) takes an addon's
+**Adding an addon from a link**: **Add from link or code** at the top of the Addons window (or `.update add <link>` in chat) takes an addon's
 GitHub repository or its update feed's address. Myriad downloads and checks it first and shows what it is, where it's
 from, and the fingerprint of the key it's signed with; it's installed only when you say so, and loads the next time
 you start the game. If its developer publishes their key's fingerprint, check it matches: every later update will need
