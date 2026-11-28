@@ -1,5 +1,10 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { codeFromLocation, safeColor, safeLook, type Look, type Share, type ShareModule, type SettingRow } from "@/lib/share";
@@ -116,10 +121,10 @@ function ShareView({ code, share }: { code: string; share: Share }) {
             <h2 className="font-display text-xl font-semibold">
               {share.modules.length} module{share.modules.length === 1 ? "" : "s"}
             </h2>
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-dim">
-              <input type="checkbox" className="accent-[var(--mint)]" checked={onlyChanged} onChange={(e) => setOnlyChanged(e.target.checked)} />
-              Only settings that differ from the defaults
-            </label>
+            <div className="flex items-center gap-2">
+              <Checkbox id="only-changed" checked={onlyChanged} onCheckedChange={(v) => setOnlyChanged(v === true)} />
+              <Label htmlFor="only-changed" className="cursor-pointer font-normal text-muted-foreground">Only settings that differ from the defaults</Label>
+            </div>
           </div>
           <div
             className="share-menu grid gap-4"
@@ -221,18 +226,18 @@ function TakeIn({ code }: { code: string }) {
     });
   };
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-line bg-raised p-4 text-sm sm:max-w-sm">
+    <Card className="gap-2 p-4 text-sm sm:max-w-sm">
       <div className="flex items-center justify-between gap-3">
-        <code className="font-mono text-base text-mint">{code}</code>
-        <button onClick={copy} className="rounded-md border border-line-strong px-2.5 py-1 text-ink transition-colors hover:border-mint hover:text-mint">
+        <code className="font-mono text-base text-primary">{code}</code>
+        <Button onClick={copy} variant="outline" size="sm">
           {copied ? "Copied" : "Copy"}
-        </button>
+        </Button>
       </div>
       <p className="text-dim">
         In game, open <strong className="text-ink">Share</strong> from the launcher and paste it, or type{" "}
         <code className="font-mono text-ink">.share try {code}</code> to try it as a control panel.
       </p>
-    </div>
+    </Card>
   );
 }
 
@@ -478,5 +483,5 @@ function Value({ row }: { row: SettingRow }) {
 }
 
 function Chip({ children }: { children: React.ReactNode }) {
-  return <span className="rounded-full border border-line-strong px-2 py-0.5">{children}</span>;
+  return <Badge variant="outline" className="rounded-full text-muted-foreground">{children}</Badge>;
 }

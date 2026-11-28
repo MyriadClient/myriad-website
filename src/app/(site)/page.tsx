@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import type { Metadata } from "next";
 import { Dither } from "@/components/fx/Dither";
 import { Showcase } from "@/components/home/Showcase";
@@ -81,12 +82,12 @@ export default async function Home() {
               A free, open-source Minecraft client with a menu you drive from the keyboard. Every feature is an addon.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href={release.url} className="rounded-full bg-mint px-6 py-3 font-semibold text-bg transition-colors hover:bg-[color-mix(in_srgb,var(--mint)_80%,white)]">
-                Download {release.version}
-              </a>
-              <Link href="/tutorial/" className="rounded-full border border-line-strong bg-bg/60 px-6 py-3 font-semibold text-ink backdrop-blur transition-colors hover:border-mint/60">
-                Try the tutorial
-              </Link>
+              <Button asChild size="xl" className="font-semibold">
+                <a href={release.url}>Download {release.version}</a>
+              </Button>
+              <Button asChild size="xl" variant="outline" className="bg-background/60 font-semibold backdrop-blur">
+                <Link href="/tutorial/">Try the tutorial</Link>
+              </Button>
             </div>
           </div>
         </div>

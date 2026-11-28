@@ -55,7 +55,7 @@ const siteLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The saved theme goes on <html> before React runs (themeScript), so it can differ from the server's markup.
-    <html lang="en" className={`${fontClasses} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${fontClasses} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />

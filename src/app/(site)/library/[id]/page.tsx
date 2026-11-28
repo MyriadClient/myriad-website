@@ -2,6 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AddonIcon, Badge, InviteBadge } from "@/components/LibraryList";
+import { Badge as UiBadge } from "@/components/ui/badge";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { badgeText, day, latest, library, size } from "@/lib/library";
 
 export const dynamicParams = false;
@@ -32,14 +36,24 @@ export default async function AddonPage({ params }: PageProps<"/library/[id]">) 
   const now = latest(a);
   return (
     <article>
-      <p className="text-sm text-dim">
-        <Link className="hover:text-ink" href="/library/">Myriad Library</Link> / {a.name}
-      </p>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/library/">Myriad Library</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{a.name}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
       <div className="mt-6 flex gap-5">
         <AddonIcon addon={a} className="h-16 w-16 shrink-0 text-2xl" />
         <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="text-3xl sm:text-4xl">{a.name}</h1>
             <Badge kind={a.badge} />
             {a.invite && <InviteBadge />}
@@ -80,20 +94,22 @@ export default async function AddonPage({ params }: PageProps<"/library/[id]">) 
         )}
       </dl>
 
-      <section className="mt-10 max-w-3xl rounded-lg border border-line bg-raised p-5">
-        <h2 className="font-display text-lg font-semibold">Install</h2>
-        <p className="mt-2 leading-relaxed text-dim">
-          In game, open the <strong className="font-medium text-ink">Addons</strong> window and search for {a.name}: its
-          card has <strong className="font-medium text-ink">Install</strong>.{" "}
-          {a.invite && <>It&rsquo;s invite-only: on its card, sign in with Minecraft and enter the code its developer gave you. </>}
-          <Link className="text-ink underline underline-offset-4 hover:text-mint" href="/docs/use/addons/#the-myriad-library">How it&rsquo;s checked</Link>
-        </p>
-      </section>
+      <Card className="mt-10 max-w-3xl">
+        <CardHeader>
+          <CardTitle className="text-lg">Install</CardTitle>
+          <CardDescription className="text-base leading-relaxed">
+            In game, open the <strong className="font-medium text-foreground">Addons</strong> window and search for {a.name}: its
+            card has <strong className="font-medium text-foreground">Install</strong>.{" "}
+            {a.invite && <>It&rsquo;s invite-only: on its card, sign in with Minecraft and enter the code its developer gave you. </>}
+            <Link className="text-foreground underline underline-offset-4 hover:text-primary" href="/docs/use/addons/#the-myriad-library">How it&rsquo;s checked</Link>
+          </CardDescription>
+        </CardHeader>
+      </Card>
 
       {a.changelog && (
         <section className="mt-10 max-w-3xl">
           <h2 className="font-display text-xl font-semibold">What&rsquo;s new in {a.changelog.version}</h2>
-          <div className="mt-3 space-y-1.5 text-sm leading-relaxed text-dim">
+          <div className="mt-3 space-y-1.5 leading-relaxed text-muted-foreground">
             {a.changelog.text.split("\n").map((line, i) =>
               line.trim() === "" ? <div key={i} className="h-2" /> : <p key={i}>{line.replace(/\*\*|`/g, "").replace(/^[-*] /, "• ")}</p>,
             )}
@@ -110,7 +126,7 @@ export default async function AddonPage({ params }: PageProps<"/library/[id]">) 
             {a.modules.map((m) => (
               <li key={m.name} className="text-sm">
                 <span className="font-semibold text-ink">{m.name}</span>
-                {m.tag && <span className="ml-2 text-xs text-dim">{m.tag}</span>}
+                {m.tag && <UiBadge variant="secondary" className="ml-2 align-middle">{m.tag}</UiBadge>}
                 {m.description && <p className="mt-0.5 text-dim">{m.description}</p>}
               </li>
             ))}
@@ -121,38 +137,38 @@ export default async function AddonPage({ params }: PageProps<"/library/[id]">) 
       {a.versions.length > 0 && (
         <section className="mt-10">
           <h2 className="font-display text-xl font-semibold">Releases</h2>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[36rem] text-left text-sm">
-              <thead className="text-dim">
-                <tr className="border-b border-line">
-                  <th className="py-2 pr-4 font-normal">Version</th>
-                  <th className="py-2 pr-4 font-normal">Minecraft</th>
-                  <th className="py-2 pr-4 font-normal">Added</th>
-                  <th className="py-2 pr-4 font-normal">Size</th>
-                  <th className="py-2 font-normal">SHA-256</th>
-                </tr>
-              </thead>
-              <tbody>
+          <div className="mt-4 rounded-md border">
+            <Table className="min-w-[36rem]">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Version</TableHead>
+                  <TableHead>Minecraft</TableHead>
+                  <TableHead>Added</TableHead>
+                  <TableHead>Size</TableHead>
+                  <TableHead>SHA-256</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {a.versions.map((v) => (
-                  <tr key={`${v.version}/${v.sha256}`} className={`border-b border-line ${v.yanked ? "text-dim" : ""}`}>
-                    <td className="py-2 pr-4 font-mono">
+                  <TableRow key={`${v.version}/${v.sha256}`} className={v.yanked ? "text-muted-foreground" : undefined}>
+                    <TableCell className="font-mono">
                       {v.url ? (
-                        <a className={`hover:text-mint ${v.yanked ? "line-through" : ""}`} href={v.url} rel="nofollow noopener">{v.version}</a>
+                        <a className={`hover:text-primary ${v.yanked ? "line-through" : ""}`} href={v.url} rel="nofollow noopener">{v.version}</a>
                       ) : (
                         <span className={v.yanked ? "line-through" : ""}>{v.version}</span>
                       )}
-                      {v.yanked && <span className="ml-2 font-sans">withdrawn</span>}
-                    </td>
-                    <td className="py-2 pr-4">{v.minecraft ?? ""}</td>
-                    <td className="py-2 pr-4">{day(v.added)}</td>
-                    <td className="py-2 pr-4">{size(v.size)}</td>
-                    <td className="py-2 font-mono text-xs" title={v.sha256}>{v.sha256.slice(0, 16)}…</td>
-                  </tr>
+                      {v.yanked && <UiBadge variant="secondary" className="ml-2 font-sans">Withdrawn</UiBadge>}
+                    </TableCell>
+                    <TableCell>{v.minecraft ?? ""}</TableCell>
+                    <TableCell>{day(v.added)}</TableCell>
+                    <TableCell>{size(v.size)}</TableCell>
+                    <TableCell className="font-mono text-xs" title={v.sha256}>{v.sha256.slice(0, 16)}…</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
-          <p className="mt-3 text-sm text-dim">Withdrawn releases are never installed.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Withdrawn releases are never installed.</p>
         </section>
       )}
     </article>

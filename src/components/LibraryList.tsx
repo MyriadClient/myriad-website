@@ -2,6 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Lock, Search } from "lucide-react";
+import { Badge as UiBadge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import type { LibraryAddon } from "@/lib/library";
 
 /** The Library's addons with a search box; searching happens in the page, nothing is sent anywhere. */
@@ -18,18 +22,19 @@ export function LibraryList({ addons }: { addons: LibraryAddon[] }) {
 
   return (
     <div>
-      <label className="block">
+      <label className="relative block">
         <span className="sr-only">Search the Library</span>
-        <input
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={`Search ${addons.length} addon${addons.length === 1 ? "" : "s"}`}
-          className="w-full rounded-md border border-line-strong bg-raised px-4 py-2.5 text-ink placeholder:text-dim focus:border-mint focus:outline-none"
+          className="h-11 pl-9 text-base md:text-base"
         />
       </label>
       {shown.length === 0 ? (
-        <p className="mt-8 text-dim">Nothing matches &ldquo;{query}&rdquo;.</p>
+        <p className="mt-8 text-muted-foreground">Nothing matches &ldquo;{query}&rdquo;.</p>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {shown.map((a) => (
@@ -46,47 +51,48 @@ export function LibraryList({ addons }: { addons: LibraryAddon[] }) {
 export function LibraryCard({ addon: a }: { addon: LibraryAddon }) {
   const latest = a.versions.find((v) => !v.yanked);
   return (
-    <Link
-      href={`/library/${a.id}/`}
-      className="flex h-full gap-4 rounded-lg border border-line bg-raised p-4 transition-colors hover:border-line-strong"
-    >
-      <AddonIcon addon={a} className="h-12 w-12 shrink-0" />
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <h2 className="font-display text-lg font-semibold text-ink">{a.name}</h2>
-          <Badge kind={a.badge} />
-          {a.invite && <InviteBadge />}
+    <Link href={`/library/${a.id}/`} className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <Card className="h-full flex-row gap-4 p-4 transition-colors hover:border-input">
+        <AddonIcon addon={a} className="h-12 w-12 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h2 className="font-display text-lg font-semibold">{a.name}</h2>
+            <Badge kind={a.badge} />
+            {a.invite && <InviteBadge />}
+          </div>
+          {a.author && <p className="text-sm text-muted-foreground">by {a.author}</p>}
+          {a.description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{a.description}</p>}
+          {latest && (
+            <p className="mt-2 font-mono text-xs text-muted-foreground">
+              {latest.version}
+              {latest.minecraft ? ` · Minecraft ${latest.minecraft}` : ""}
+            </p>
+          )}
         </div>
-        {a.author && <p className="text-sm text-dim">by {a.author}</p>}
-        {a.description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-dim">{a.description}</p>}
-        {latest && (
-          <p className="mt-2 font-mono text-xs text-dim">
-            {latest.version}
-            {latest.minecraft ? ` · Minecraft ${latest.minecraft}` : ""}
-          </p>
-        )}
-      </div>
+      </Card>
     </Link>
   );
 }
 
+/** Verified or Reviewed, as the game's Addons window shows them. */
 export function Badge({ kind }: { kind: "verified" | "reviewed" }) {
   return kind === "verified" ? (
-    <span title="Built from its public source and checked by Myriad" className="rounded border border-mint/40 px-1.5 py-0.5 text-xs text-mint">
+    <UiBadge variant="outline" title="Built from its public source and checked by Myriad" className="border-primary/40 text-primary">
       Verified
-    </span>
+    </UiBadge>
   ) : (
-    <span title="Closed source, reviewed by Myriad" className="rounded border border-line-strong px-1.5 py-0.5 text-xs text-ink">
+    <UiBadge variant="outline" title="Closed source, reviewed by Myriad">
       Reviewed
-    </span>
+    </UiBadge>
   );
 }
 
 export function InviteBadge() {
   return (
-    <span title="Its developer invites who can install it" className="rounded border border-line-strong px-1.5 py-0.5 text-xs text-dim">
-      <span className="icon mr-1" aria-hidden="true">{"\uf023"}</span>Invite only
-    </span>
+    <UiBadge variant="outline" title="Its developer invites who can install it" className="text-muted-foreground">
+      <Lock />
+      Invite only
+    </UiBadge>
   );
 }
 

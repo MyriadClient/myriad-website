@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Dashboard } from "@/components/Dashboard";
+import { Dashboard } from "@/components/dashboard/Dashboard";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,9 +10,5 @@ export const metadata: Metadata = {
 
 /** The developer dashboard: everything on it comes from Myriad's API, with the developer's GitHub sign-in. */
 export default function DashboardPage() {
-  return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
-      <Dashboard api={site.api} />
-    </main>
-  );
+  return <Dashboard api={site.api} />;
 }

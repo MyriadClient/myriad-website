@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MyriadMark } from "@/components/MyriadMark";
@@ -92,15 +93,14 @@ export function Header({ drawer, search }: { drawer?: ReactNode; search?: ReactN
 
         <div className="ml-auto flex items-center gap-2">
           {search}
-          <a href={site.github} className="hidden rounded-md p-2 text-dim transition-colors hover:text-ink sm:block" aria-label="Myriad on GitHub">
-            <GitHubIcon />
-          </a>
-          <a
-            href={site.releases}
-            className="hidden rounded-md bg-mint px-3.5 py-1.5 text-sm font-semibold text-bg transition-colors hover:bg-[color-mix(in_srgb,var(--mint)_80%,white)] sm:block"
-          >
-            Download
-          </a>
+          <Button asChild variant="ghost" size="icon" className="hidden text-muted-foreground sm:inline-flex">
+            <a href={site.github} aria-label="Myriad on GitHub">
+              <GitHubIcon />
+            </a>
+          </Button>
+          <Button asChild size="sm" className="hidden font-semibold sm:inline-flex">
+            <a href={site.releases}>Download</a>
+          </Button>
           <button
             ref={button}
             type="button"
@@ -137,10 +137,14 @@ export function Header({ drawer, search }: { drawer?: ReactNode; search?: ReactN
           })}
         </ul>
         <div className="mt-4 flex gap-2">
-          <a href={site.releases} className="flex-1 rounded-lg bg-mint px-4 py-2.5 text-center font-semibold text-bg">Download</a>
-          <a href={site.github} className="flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-ink">
-            <GitHubIcon /> GitHub
-          </a>
+          <Button asChild size="lg" className="flex-1 font-semibold">
+            <a href={site.releases}>Download</a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href={site.github}>
+              <GitHubIcon /> GitHub
+            </a>
+          </Button>
         </div>
         {drawer && <div className="mt-6 border-t border-line pt-4">{drawer}</div>}
       </div>

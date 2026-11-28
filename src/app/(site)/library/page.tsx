@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import type { Metadata } from "next";
 import { LibraryList } from "@/components/LibraryList";
 import { library } from "@/lib/library";
@@ -18,9 +19,13 @@ export default function LibraryPage() {
           <h1 className="text-4xl sm:text-5xl">Myriad Library</h1>
           <p className="mt-3 text-lg text-dim">Addons built from their source and checked. Install them in game from the Addons window.</p>
         </div>
-        <div className="flex gap-5 text-sm">
-          <Link href="/dashboard/" className="text-dim hover:text-ink">Developer dashboard</Link>
-          <Link href="/docs/develop/library/" className="text-dim hover:text-ink">List your addon →</Link>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link href="/dashboard/">Developer dashboard</Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link href="/docs/develop/library/">List your addon</Link>
+          </Button>
         </div>
       </div>
       <div className="mt-10">
@@ -33,7 +38,7 @@ export default function LibraryPage() {
             in the meantime.
           </p>
         ) : addons.length === 0 ? (
-          <p className="rounded-lg border border-line bg-raised p-6 text-dim">No addons are listed yet.</p>
+          <p className="rounded-xl border bg-card p-6 text-muted-foreground">No addons are listed yet.</p>
         ) : (
           <LibraryList addons={addons} />
         )}
