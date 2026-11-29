@@ -30,10 +30,13 @@ taken from the built jar, and sign the release when you've set up a key.
 A signed addon takes only updates signed with your key, so nobody who gets into your GitHub account, your host or the
 connection between can hand your players a different jar. Players see "signed" on its card in Addons. Set it up once:
 
-1. `./gradlew generateSigningKey` prints your public key and writes the private key to a file in `build/signing`.
+1. `./gradlew generateSigningKey` prints your public key and writes the private key to a file only you can read, in
+   `~/.myriad-keys/<project>/` (outside the project, so a `clean` can't delete it and it can't be committed;
+   `-PsigningKeyDir=<folder>` picks another place). Run it twice: the second key is your **spare**, kept only in your
+   password manager, and the Library asks for one.
 2. Add the public key to `fabric.mod.json`:
    ```json
-   "custom": { "myriad": { "keys": ["ed25519:<the public key it printed>"] } }
+   "custom": { "myriad": { "keys": ["ed25519:<the key you sign with>", "ed25519:<your spare>"] } }
    ```
 3. Make an environment named `release` that only `v*` tags can use, with yourself as a required reviewer (Settings,
    Environments), and give it a secret `MYRIAD_SIGNING_KEY` holding the private key file's contents. With the
@@ -44,10 +47,10 @@ connection between can hand your players a different jar. Players see "signed" o
     "deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}
    EOF
    gh api -X POST 'repos/{owner}/{repo}/environments/release/deployment-branch-policies' -f name='v*' -f type=tag
-   gh secret set MYRIAD_SIGNING_KEY --env release < build/signing/myriad-signing-key-<key id>.txt
+   gh secret set MYRIAD_SIGNING_KEY --env release < ~/.myriad-keys/<project>/myriad-signing-key-<key id>.txt
    ```
    Required reviewers need a public repository or a paid plan; on a free private one, leave out the `"reviewers"` line.
-4. Keep a copy of the key in your password manager (GitHub never shows a secret again), then delete the file.
+4. Keep a copy of both keys in your password manager (GitHub never shows a secret again), then delete the files.
 
 Addons made from an older template: copy `.github/workflows/release.yml` from the
 [template](https://github.com/MyriadClient/myriad-addon-template) and use plugin 2.7.0 or later.

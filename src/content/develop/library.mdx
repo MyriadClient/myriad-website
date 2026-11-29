@@ -51,7 +51,7 @@ listing, and accepted once, the same thing in the same class isn't asked about a
 
 ## Listing an open-source addon
 
-1. Install the **Myriad Library** GitHub App on the addon's repository (only that repository is needed). It reads the
+1. Install the **[Myriad Library GitHub App](https://github.com/apps/myriad-library/installations/new)** on the addon's repository (only that repository is needed). It reads the
    repository's contents and releases, and reports back as a check on your releases. It can't push, change settings or
    see your other repositories. Its key is held only by Myriad's private builder: Myriad's web server has no key that
    can read your repository.
@@ -166,7 +166,7 @@ Myriad signed, keeps only the encrypted copy (never a jar in the mods folder), a
 
 1. Keep the source **and** the releases in one **private repository**, which `fabric.mod.json` names as its update
    source, and ask for invite-only there too:
-   `"custom": { "myriad": { "updates": "you/my-addon", "access": "invite" } }`. Install the Myriad Library App on it.
+   `"custom": { "myriad": { "updates": "you/my-addon", "access": "invite" } }`. Install the [Myriad Library App](https://github.com/apps/myriad-library/installations/new) on it.
 2. Run `./gradlew libraryCheck` (it checks what an invite-only addon can't use, below), then publish a release with
    the jar and its `.sig`, as for any closed-source addon. The maintainer sees your request with the release.
 3. Make invites with your developer key (the one you sign releases with), from your addon's folder:
