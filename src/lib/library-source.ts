@@ -125,7 +125,8 @@ function addon(a: Raw, detail: Raw): LibraryAddon | null {
     repo: match(REPO, a.repo),
     badge: a.badge,
     updated: date(a.updated),
-    icon: a.icon === true,
+    // The API names the icon's address when it has one; /library-icons checks it really is a PNG.
+    icon: (typeof a.icon === "string" && a.icon.length > 0) || a.icon === true,
     versions,
     invite,
     modules: modules(detail?.modules),
@@ -154,3 +155,23 @@ export const library = cache(async (): Promise<Library> => {
     throw e;
   }
 });
+
+const MAX_ICON = 64 * 1024;
+const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+/** An addon's icon from the API, only when it really is a PNG of at most 64 KB; null otherwise. Kept for an hour. */
+export async function addonIcon(id: string): Promise<Uint8Array<ArrayBuffer> | null> {
+  if (!isAddonId(id)) return null;
+  try {
+    const res = await fetch(`${API}/v1/library/addons/${id}/icon.png`, {
+      headers: { "User-Agent": "myriad-website" },
+      next: { revalidate: 3600, tags: ["library"] },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) return null;
+    const png = new Uint8Array(await res.arrayBuffer());
+    return png.length > PNG.length && png.length <= MAX_ICON && PNG.every((b, i) => png[i] === b) ? png : null;
+  } catch {
+    return null;
+  }
+}
