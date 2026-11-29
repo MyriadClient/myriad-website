@@ -55,7 +55,7 @@ export default async function Home() {
 
   return (
     <main className="flex-1 overflow-x-clip">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       {/* Hero: one composition. The type on the left, the menu itself behind it on the right, bleeding off the edges and
           fading under the type, the smoke tying them together. */}

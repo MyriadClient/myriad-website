@@ -31,6 +31,15 @@ function Pill({ children, accent = false }: { children: string; accent?: boolean
  * One addon's card: its icon, name, badges, description and latest release, with its own modules drawn as a window of
  * the menu on the right (Essentials' windows for an addon that lists none).
  */
+/**
+ * The listed addons' images, drawn at build and then kept per address (revalidate): a request is served from the
+ * cache, whatever its query string, instead of drawing the image again. An addon listed later is drawn once when
+ * first asked for.
+ */
+export async function generateStaticParams() {
+  return (await library()).addons.map((a) => ({ file: `${a.id}.png` }));
+}
+
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const file = (await params).file;
   const id = file.endsWith(".png") ? file.slice(0, -4) : "";

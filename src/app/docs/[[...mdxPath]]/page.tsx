@@ -6,6 +6,8 @@ import { MobileToc, Toc, type TocEntry } from "@/components/docs/Toc";
 import { useMDXComponents as getMDXComponents } from "@/mdx-components";
 
 export const generateStaticParams = generateStaticParamsFor("mdxPath");
+/** Every docs page is known at build: any other address is a plain 404, never rendered and kept. */
+export const dynamicParams = false;
 
 export async function generateMetadata(props: PageProps<"/docs/[[...mdxPath]]">) {
   const params = await props.params;

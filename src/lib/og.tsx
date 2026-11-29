@@ -23,8 +23,13 @@ export const C = {
   deep: "#4fa884",
 };
 
-/** The site's own text faces (Noto Sans, as the client), subset like the web fonts (scripts/fonts.sh). */
-export async function ogFonts() {
+/** The site's own text faces (Noto Sans, as the client), subset like the web fonts (scripts/fonts.sh); read once. */
+let fonts: ReturnType<typeof loadFonts> | undefined;
+export function ogFonts() {
+  return (fonts ??= loadFonts());
+}
+
+async function loadFonts() {
   const [regular, semibold] = await Promise.all([
     readFile(join(process.cwd(), "src/fonts/ui-regular.ttf")),
     readFile(join(process.cwd(), "src/fonts/ui-semibold.ttf")),
