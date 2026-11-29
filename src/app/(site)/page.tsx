@@ -5,7 +5,7 @@ import { Dither } from "@/components/fx/Dither";
 import { Showcase } from "@/components/home/Showcase";
 import { ThemePicker } from "@/components/home/ThemePicker";
 import { LibraryCard } from "@/components/LibraryList";
-import { library } from "@/lib/library";
+import { library } from "@/lib/library-source";
 import { latestRelease } from "@/lib/release";
 import { site } from "@/lib/site";
 
@@ -27,9 +27,12 @@ const features = [
   { icon: "", title: "Addon-first", body: "The core ships no modules. Add what you want." },
 ];
 
+/** Rendered on the server and kept for five minutes: the latest release and the Library stay current without a deploy. */
+export const revalidate = 300;
+
 export default async function Home() {
   const release = await latestRelease();
-  const addons = library().addons.slice(0, 4);
+  const addons = (await library()).addons.slice(0, 4);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",

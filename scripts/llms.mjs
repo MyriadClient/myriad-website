@@ -103,5 +103,7 @@ for (const { route, file } of all) {
 }
 
 writeFileSync(join(PUBLIC, "llms.txt"), index);
+// Every docs page's address, for the sitemap (generated, so the server never reads src/content at runtime).
+writeFileSync("src/data/docs-routes.json", JSON.stringify(all.map((p) => p.route)) + "\n");
 writeFileSync(join(PUBLIC, "llms-full.txt"), full);
 console.log(`llms: ${all.length} pages`);

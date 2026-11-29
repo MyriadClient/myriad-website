@@ -6,22 +6,23 @@ import { Badge as UiBadge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { badgeText, day, latest, library, size } from "@/lib/library";
+import { badgeText, day, latest, size } from "@/lib/library";
+import { isAddonId, library } from "@/lib/library-source";
 
-export const dynamicParams = false;
+/** Rendered on the server and kept for two minutes; an addon listed after the build gets its page on first visit. */
+export const revalidate = 120;
 
-/** One page per listed addon. With none listed yet, one placeholder page so the export has a route to build. */
-export function generateStaticParams() {
-  const addons = library().addons;
-  return addons.length > 0 ? addons.map((a) => ({ id: a.id })) : [{ id: "_" }];
+/** The addons listed when the site was built, rendered then; any listed later are rendered when first asked for. */
+export async function generateStaticParams() {
+  return (await library()).addons.map((a) => ({ id: a.id }));
 }
 
-function find(id: string) {
-  return library().addons.find((a) => a.id === id);
+async function find(id: string) {
+  return isAddonId(id) ? (await library()).addons.find((a) => a.id === id) : undefined;
 }
 
 export async function generateMetadata({ params }: PageProps<"/library/[id]">): Promise<Metadata> {
-  const a = find((await params).id);
+  const a = await find((await params).id);
   if (!a) return { title: "Myriad Library", robots: { index: false } };
   return {
     title: `${a.name} · Myriad Library`,
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/library/[id]">): 
 }
 
 export default async function AddonPage({ params }: PageProps<"/library/[id]">) {
-  const a = find((await params).id);
+  const a = await find((await params).id);
   if (!a) notFound();
   const now = latest(a);
   return (

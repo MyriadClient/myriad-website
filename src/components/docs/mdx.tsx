@@ -73,7 +73,7 @@ function TabsWrapper(props: { items: string[]; children: ReactNode }) {
 export const Tabs = Object.assign(TabsWrapper, { Tab });
 
 function DocImage({ alt = "", ...props }: ComponentProps<"img">) {
-  // Docs images are small static files; there's no optimiser in a static export.
+  // Docs images are small static files, served as they are (images.unoptimized in next.config.ts).
   // eslint-disable-next-line @next/next/no-img-element
   return <img alt={alt} loading="lazy" {...props} />;
 }

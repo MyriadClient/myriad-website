@@ -17,6 +17,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated before or after each build: the javadoc (scripts/javadoc.mjs) and the search index (scripts/search.mjs).
+    "public/api/**",
+    "public/_pagefind/**",
   ]),
 ]);
 

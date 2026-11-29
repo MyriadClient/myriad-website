@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/llms.mjs && node scripts/library.mjs --dev && next dev",
-    "build": "node scripts/llms.mjs && node scripts/library.mjs && node scripts/javadoc.mjs && next build && pagefind --site out --output-path out/_pagefind",
-    "start": "serve out -l ${PORT:-3000} --no-clipboard",
+    "dev": "node scripts/llms.mjs && next dev",
+    "build": "node scripts/llms.mjs && node scripts/javadoc.mjs && next build && node scripts/search.mjs",
+    "start": "next start -p ${PORT:-3000}",
     "lint": "eslint"
   },
   "dependencies": {
@@ -19,6 +19,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "serve": "^14.2.6",
+    "server-only": "0.0.1",
     "sonner": "^2.0.8"
   },
   "devDependencies": {

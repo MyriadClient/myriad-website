@@ -11,15 +11,17 @@ feature illustrations in `src/components/Vignettes.tsx` play once when scrolled 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # static site in out/
+npm run build    # then npm start (a Next server on $PORT, default 3000)
 ```
 
 ## Deploying
 
-On Coolify, use the Dockerfile build pack: nginx serves `out/` on port 80 (set Ports Exposes to 80). The Railpack
-build pack works too if you set `RAILPACK_NO_SPA=1`, so it runs `npm start` (`serve` on `$PORT`, with
-`public/serve.json` for the `/config/<code>` rewrite) rather than serving the export itself, which would 404 shared
-configs. Either way set one build variable:
+The site is a Next server: `npm run build`, then `npm start` (`next start` on `$PORT`). On Coolify the Railpack build
+pack does exactly that. Most pages are prerendered at build; the Library pages, the home page (the latest release) and
+the sitemap are rendered from Myriad's API and GitHub and kept for a few minutes, so a newly listed addon or a new
+release shows without a deploy. The routes that used to live in a web server's config (the `/config/<code>` page,
+`/privacy`, `/llms`, Markdown content types, the javadoc's front page) are in `next.config.ts`. Set one build
+variable:
 
 | Variable | Value |
 |---|---|
@@ -60,4 +62,8 @@ because of the optional wasm packages Tailwind and Next pull in.
   These are generated: edit `src/content`.
 - **Shared configs** (`/config/<code>`): one static page (`src/app/(site)/config`) that reads the code from the
   address and draws the share from Myriad's API (`NEXT_PUBLIC_API_URL`, default `https://api.myriadclient.dev`).
-  nginx serves it for every `/config/myriad_XXXXXX`; with `next dev`, use `/config/?code=myriad_XXXXXX`.
+  `next.config.ts` rewrites every `/config/myriad_XXXXXX` to it.
+- **The Library** (`/library`): read from Myriad's API on the server (`src/lib/library-source.ts`, every field checked
+  again), kept for two minutes; addon icons come through `/library-icons/<id>.png`, checked to be small PNGs.
+- **Search**: `scripts/search.mjs` indexes the prerendered pages with Pagefind after `next build`, into
+  `public/_pagefind`.

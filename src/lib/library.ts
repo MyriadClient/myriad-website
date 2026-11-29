@@ -1,6 +1,3 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-
 /** One release of a listed addon, as the Library signed it. */
 export type LibraryRelease = {
   version: string;
@@ -34,15 +31,7 @@ export type LibraryAddon = {
 
 export type Library = { open: boolean; addons: LibraryAddon[] };
 
-/**
- * The Library as scripts/library.mjs read it from Myriad's API before this build (and checked it). The site is a
- * static export, so this is baked in; the API redeploys the site when the Library changes.
- */
-export function library(): Library {
-  const file = join(process.cwd(), ".library/library.json");
-  if (!existsSync(file)) return { open: false, addons: [] };
-  return JSON.parse(readFileSync(file, "utf8")) as Library;
-}
+// The Library itself is read on the server: see library-source.ts. These types and helpers are shared with the client.
 
 export const badgeText = {
   verified: { label: "Verified", detail: "Built from its public source and checked by Myriad" },

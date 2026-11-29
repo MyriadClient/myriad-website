@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import type { Metadata } from "next";
 import { LibraryList } from "@/components/LibraryList";
-import { library } from "@/lib/library";
+import { library } from "@/lib/library-source";
 
 export const metadata: Metadata = {
   title: "Myriad Library",
@@ -10,8 +10,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/library/" },
 };
 
-export default function LibraryPage() {
-  const { open, addons } = library();
+/** Rendered on the server and kept for two minutes: a newly listed addon shows without a deploy. */
+export const revalidate = 120;
+
+export default async function LibraryPage() {
+  const { open, addons } = await library();
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">

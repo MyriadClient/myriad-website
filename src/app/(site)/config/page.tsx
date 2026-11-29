@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * One page for every share: nginx serves it for /config/<code> (and `next dev` for /config/?code=<code>), and the
+ * One page for every share: next.config.ts rewrites /config/<code> to it (or use /config/?code=<code>), and the
  * viewer reads the code from the address and fetches the share from Myriad's API.
  */
 export default function ConfigPage() {
