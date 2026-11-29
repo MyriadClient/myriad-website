@@ -23,6 +23,9 @@ sub() { pyftsubset "$1" --unicodes="$2" --flavor=woff2 --layout-features='kern,l
 sub "$FONTS/ui-regular.ttf" "$TEXT" src/fonts/ui-regular.woff2
 sub "$FONTS/ui-semibold.ttf" "$TEXT" src/fonts/ui-semibold.woff2
 sub "$FONTS/mono.ttf" "$TEXT,$ICONS" src/fonts/mono.woff2
+# The same text fonts as TTF for the share images (next/og draws with Satori, which reads TTF, OTF or WOFF, not WOFF2).
+pyftsubset "$FONTS/ui-regular.ttf" --unicodes="$TEXT" --layout-features='kern' --output-file=src/fonts/ui-regular.ttf
+pyftsubset "$FONTS/ui-semibold.ttf" --unicodes="$TEXT" --layout-features='kern' --output-file=src/fonts/ui-semibold.ttf
 ls -l src/fonts
 # The fonts' licences travel with them (both SIL OFL 1.1).
 cp ../myriad/core/src/main/resources/META-INF/licenses/{NotoSans-OFL.txt,JetBrainsMonoNerdFont-OFL.txt} public/licenses/

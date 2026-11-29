@@ -8,6 +8,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { badgeText, day, latest, size } from "@/lib/library";
 import { isAddonId, library } from "@/lib/library-source";
+import { site } from "@/lib/site";
 
 /** Rendered on the server and kept for two minutes; an addon listed after the build gets its page on first visit. */
 export const revalidate = 120;
@@ -24,10 +25,16 @@ async function find(id: string) {
 export async function generateMetadata({ params }: PageProps<"/library/[id]">): Promise<Metadata> {
   const a = await find((await params).id);
   if (!a) return { title: "Myriad Library", robots: { index: false } };
+  const title = `${a.name} · Myriad Library`;
+  const description = a.description || `${a.name}, an addon for Myriad in the Myriad Library.`;
+  // Its own share card (src/app/og/library): its icon, name, badges and its modules drawn as a menu window.
+  const image = { url: `/og/library/${a.id}.png`, width: 1200, height: 630, alt: `${a.name} in the Myriad Library` };
   return {
-    title: `${a.name} · Myriad Library`,
-    description: a.description || `${a.name}, an addon for Myriad in the Myriad Library.`,
+    title,
+    description,
     alternates: { canonical: `/library/${a.id}/` },
+    openGraph: { type: "website", siteName: site.name, url: `/library/${a.id}/`, title, description, locale: "en_US", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

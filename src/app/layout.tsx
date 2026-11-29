@@ -4,6 +4,9 @@ import { site } from "@/lib/site";
 import { themeCss, themeScript } from "@/lib/site-theme-css";
 import "./globals.css";
 
+/** The site's share image (src/app/og/myriad.png): the landing page's hero as a card. */
+const shareImage = { url: "/og/myriad.png", width: 1200, height: 630, alt: `${site.name}: a free, open-source Minecraft client for Fabric` };
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s · ${site.name}` },
@@ -26,8 +29,8 @@ export const metadata: Metadata = {
   authors: [{ name: site.author, url: site.org }],
   creator: site.author,
   category: "technology",
-  openGraph: { type: "website", url: site.url, siteName: site.name, title: site.title, description: site.description, locale: "en_US" },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  openGraph: { type: "website", url: site.url, siteName: site.name, title: site.title, description: site.description, locale: "en_US", images: [shareImage] },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [shareImage] },
   robots: {
     index: true,
     follow: true,

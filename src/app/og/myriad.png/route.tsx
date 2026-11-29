@@ -1,88 +1,48 @@
 import { ImageResponse } from "next/og";
-import { logoFirst, logoSecond, logoStroke } from "@/lib/logo";
+import { C, EssentialsMenu, Frame, OG_SIZE, ogFonts } from "@/lib/og";
+import { latestRelease } from "@/lib/release";
 import { site } from "@/lib/site";
 
-export const dynamic = "force-static";
-export const alt = `${site.name}: a free, open-source Minecraft client for Fabric`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// The site's share image, /og/myriad.png (the root layout's og:image). An address ending in .png: the site's
+// trailing-slash redirect leaves it alone, so link previews get the image straight away.
 
-const mint = "#7fd8ae";
+/** The release line follows GitHub's latest release, so the image is drawn again every ten minutes at most. */
+export const revalidate = 600;
 
-/** Hand-drawn card: the logo, the name, and a sketch of tiled windows. No screenshot. */
-export default function OpenGraphImage() {
-  const win = (x: number, y: number, w: number, h: number, active = false) => (
-    <div
-      key={`${x}-${y}`}
-      style={{
-        position: "absolute",
-        left: x,
-        top: y,
-        width: w,
-        height: h,
-        borderRadius: 12,
-        background: "#161917",
-        border: `2px solid ${active ? mint : "#2a2f2c"}`,
-        display: "flex",
-        flexDirection: "column",
-        overflow: "hidden",
-      }}
-    >
-      <div style={{ height: 30, background: "#121413", display: "flex" }} />
-      <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: 10 }}>
-        {[0.8, 0.55, 0.7].map((f, i) => (
-          <div
-            key={i}
-            style={{
-              height: 22,
-              width: `${f * 100}%`,
-              borderRadius: 6,
-              background: i === 0 && active ? "rgba(127,216,174,0.4)" : "#222624",
-              display: "flex",
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  );
+/** The hero's small square separator (drawn: the subset font has no ■). */
+function Dot() {
+  return <div style={{ display: "flex", width: 9, height: 9, margin: "0 6px", background: C.lineStrong }} />;
+}
 
+/** The landing page's hero as a card: the release line, "Minecraft, arranged.", and the menu behind it on the right. */
+export async function GET() {
+  const [release, fonts] = await Promise.all([latestRelease(), ogFonts()]);
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          background: "#0c0c0c",
-          color: "#e9eeeb",
-          fontFamily: "sans-serif",
-          padding: 72,
-          position: "relative",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", width: 620, justifyContent: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <svg width="64" height="64" viewBox="0 0 256 256" fill="none" stroke={mint} strokeWidth={logoStroke}>
-              <path d={logoFirst} />
-              <path d={logoSecond} />
-            </svg>
-            <div style={{ fontSize: 56, fontWeight: 600, letterSpacing: -1.5 }}>Myriad</div>
+      <Frame art={<EssentialsMenu />}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1 }}>
+          <div style={{ display: "flex", fontSize: 24, color: C.dim }}>
+            <span style={{ color: C.mint }}>{`Myriad ${release.version}`}</span>
+            <span style={{ margin: "0 10px" }}>·</span>
+            <span>{`Minecraft utility client for Fabric ${site.minecraft}`}</span>
           </div>
-          <div style={{ marginTop: 36, fontSize: 40, lineHeight: 1.15, fontWeight: 500, letterSpacing: -1 }}>
-            A Minecraft client built like a desktop, not a click-GUI.
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 14, fontSize: 118, fontWeight: 600, lineHeight: 0.92, letterSpacing: -5 }}>
+            <span>Minecraft,</span>
+            <span>arranged.</span>
           </div>
-          <div style={{ marginTop: 28, fontSize: 22, color: "#8c9690", lineHeight: 1.4 }}>
-            {`Tiling menu modelled on Hyprland. Every module is an addon. Free and open source for Minecraft ${site.minecraft}.`}
+          <div style={{ display: "flex", marginTop: 26, width: 620, fontSize: 26, lineHeight: 1.35, color: C.dim }}>
+            A free, open-source Minecraft client with a menu you drive from the keyboard. Every feature is an addon.
           </div>
         </div>
-        <div style={{ position: "absolute", left: 740, top: 110, width: 400, height: 410, display: "flex" }}>
-          {win(0, 0, 196, 200, true)}
-          {win(204, 0, 196, 96)}
-          {win(204, 104, 196, 96)}
-          {win(0, 208, 400, 202)}
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 20, color: C.dim }}>
+          <span>Open source</span>
+          <Dot />
+          <span>Addon-first</span>
+          <Dot />
+          <span>Passes Grim on 2b2t</span>
         </div>
-      </div>
+      </Frame>
     ),
-    size,
+    { ...OG_SIZE, fonts, headers: { "Cache-Control": "public, max-age=600" } },
   );
 }
